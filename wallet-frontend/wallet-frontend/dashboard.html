@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Dashboard · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="dashboard" data-title="Dashboard" data-subtitle="Your wallets, activity, and quick actions"></div>
+  <div id="page-content-stash" style="display:none">
+    <div id="deniedNotice" class="freeze-banner" style="display:none;">
+      <i class="fa-solid fa-lock"></i>
+      <div><strong style="font-size:13px;">Admin area restricted</strong><div style="font-size:12.5px;color:var(--text-muted);">That section is only available to administrators.</div></div>
+    </div>
+
+    <div id="walletCardZone">
+      <div class="skeleton" style="height:190px;border-radius:22px;"></div>
+    </div>
+
+    <div class="section-title"><h6>Quick actions</h6></div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><a class="quick-action" href="deposit.html"><span class="qa-icon"><i class="fa-solid fa-arrow-down"></i></span>Deposit</a></div>
+      <div class="col-6 col-md-3"><a class="quick-action" href="withdraw.html"><span class="qa-icon"><i class="fa-solid fa-arrow-up"></i></span>Withdraw</a></div>
+      <div class="col-6 col-md-3"><a class="quick-action" href="transfer.html"><span class="qa-icon"><i class="fa-solid fa-right-left"></i></span>Transfer</a></div>
+      <div class="col-6 col-md-3"><a class="quick-action" href="transactions.html"><span class="qa-icon"><i class="fa-solid fa-receipt"></i></span>History</a></div>
+    </div>
+
+    <div class="section-title"><h6>Transaction statistics</h6></div>
+    <div class="kpi-row" id="statsRow">
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+    </div>
+
+    <div class="section-title">
+      <h6>Recent activity</h6>
+      <a href="transactions.html" class="btn btn-ghost btn-sm">View all <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="card">
+      <div class="table-wrap" id="recentTxWrap">
+        <div class="state-block">
+          <div class="state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          <h6>Loading recent activity…</h6>
+          <p>Fetching your latest transactions.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

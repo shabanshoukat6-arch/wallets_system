@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Transaction History · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="transactions" data-title="Transaction History" data-subtitle="Search and filter every deposit, withdrawal and transfer"></div>
+  <div id="page-content-stash" style="display:none">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-6 col-md-3">
+            <label class="form-label">Type</label>
+            <select class="form-select" id="fType">
+              <option value="">All types</option>
+              <option value="DEPOSIT">Deposit</option>
+              <option value="WITHDRAWAL">Withdrawal</option>
+              <option value="TRANSFER">Transfer</option>
+              <option value="ADJUSTMENT">Admin adjustment</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="fStatus">
+              <option value="">All statuses</option>
+              <option value="PENDING">Pending</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="FAILED">Failed</option>
+              <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">From date</label>
+            <input class="form-control" type="date" id="fFrom" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">To date</label>
+            <input class="form-control" type="date" id="fTo" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Min amount</label>
+            <input class="form-control" type="number" min="0" step="0.01" id="fMin" placeholder="0.00" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Max amount</label>
+            <input class="form-control" type="number" min="0" step="0.01" id="fMax" placeholder="0.00" />
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label">Search by reference</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input class="form-control" id="fSearch" placeholder="Transaction reference" />
+            </div>
+          </div>
+        </div>
+        <div class="gap-row" style="margin-top:14px;">
+          <button class="btn btn-accent btn-sm" id="applyFilters"><i class="fa-solid fa-filter"></i> Apply filters</button>
+          <button class="btn btn-ghost btn-sm" id="clearFilters"><i class="fa-solid fa-rotate-left"></i> Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap" id="txTableWrap">
+        <div class="state-block">
+          <div class="state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+          <h6>Loading transactions…</h6>
+        </div>
+      </div>
+      <div class="pagination-bar" id="paginationBar" style="padding:12px 18px;"></div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/transactions.js"></script>
+</body>
+</html>

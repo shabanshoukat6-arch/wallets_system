@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+  <title>Sign In · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-visual">
+      <div class="auth-brandline">
+        <div class="mark" style="width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:var(--accent-ink);font-weight:800;font-size:18px;">W</div>
+        <div>
+          <div style="font-weight:800;font-size:15px;">Digital Wallet & Money Transfer System</div>
+          <div style="font-size:11px;color:var(--text-faint);letter-spacing:.06em;text-transform:uppercase;">Secure · Auditable · Instant</div>
+        </div>
+      </div>
+      <div>
+        <div class="wallet-card" style="max-width:420px;">
+          <div class="wc-top">
+            <div>
+              <div class="wc-brand">WalletX Primary</div>
+              <div class="wc-chip"></div>
+            </div>
+            <i class="fa-solid fa-wifi" style="opacity:.6;rotate:90deg;"></i>
+          </div>
+          <div class="wc-balance-label">Available balance</div>
+          <div class="wc-balance tabular">•••• •••</div>
+          <div class="wc-meta">
+            <div>Wallet ID<strong>WLT-••••8841</strong></div>
+            <div>Status<strong>Active</strong></div>
+            <div>Currency<strong>USD</strong></div>
+          </div>
+        </div>
+        <h2 style="margin-top:32px;max-width:420px;">Every transfer, tracked. Every balance, protected.</h2>
+        <p style="max-width:420px;">Sign in to view your wallets, move money instantly, and keep a fully auditable history of every transaction.</p>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-faint);">Developed by <b style="color:var(--text-muted);">Muhammad Shaban Shoukat</b></div>
+    </div>
+
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <div class="auth-brandline" style="justify-content:center;">
+          <div class="mark" style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:var(--accent-ink);font-weight:800;">W</div>
+          <div style="font-weight:800;">Digital Wallet & Money Transfer System</div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h4 style="margin-bottom:2px;">Welcome back</h4>
+            <p style="font-size:13px;">Sign in to manage your wallet and transfers.</p>
+
+            <div id="expiredNotice" class="freeze-banner" style="display:none;">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <div><strong style="font-size:13px;">Session expired</strong><div style="font-size:12.5px;color:var(--text-muted);">Please sign in again to continue.</div></div>
+            </div>
+
+            <form id="loginForm" novalidate>
+              <div style="margin-bottom:14px;">
+                <label class="form-label" for="email">Email address</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="username" />
+                <div class="form-error" data-error-for="email">Enter a valid email address.</div>
+              </div>
+              <div style="margin-bottom:8px;">
+                <label class="form-label" for="password">Password</label>
+                <div style="position:relative;">
+                  <input class="form-control" type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password" />
+                  <button type="button" class="icon-btn" id="togglePw" style="position:absolute;right:6px;top:5px;width:30px;height:30px;" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <div class="form-error" data-error-for="password">Password is required.</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 18px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-muted);">
+                  <input class="form-check-input" type="checkbox" id="remember" /> Remember me
+                </label>
+                <a href="#" style="font-size:12.5px;">Forgot password?</a>
+              </div>
+              <button type="submit" class="btn btn-accent btn-block" id="loginSubmit">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign in
+              </button>
+            </form>
+
+            <div class="divider-label">New here</div>
+            <a href="register.html" class="btn btn-outline btn-block"><i class="fa-solid fa-user-plus"></i> Create an account</a>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:11.5px;margin-top:18px;">© 2026 Digital Wallet & Money Transfer System · Developed by <b>Muhammad Shaban Shoukat</b></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+  <script src="assets/js/pages/login.js"></script>
+</body>
+</html>

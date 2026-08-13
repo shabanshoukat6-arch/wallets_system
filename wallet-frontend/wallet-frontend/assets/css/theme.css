@@ -1,0 +1,292 @@
+/* ==========================================================================
+   THEME SYSTEM
+   Digital Wallet & Money Transfer System
+   12 themes, each redefining the full token set below.
+   Applied via [data-theme="..."] on <html>.
+   ========================================================================== */
+
+:root{
+  /* base radii / shadow / motion tokens shared by every theme */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.28);
+  --shadow-md: 0 8px 24px -8px rgba(0,0,0,.45);
+  --shadow-lg: 0 24px 60px -16px rgba(0,0,0,.55);
+  --ease: cubic-bezier(.4,0,.2,1);
+  --dur: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce){
+  :root{ --dur: 0ms; }
+}
+
+/* ---------- 1. Midnight Blue (default) ---------- */
+[data-theme="midnight-blue"]{
+  --bg: #0a0f1e;
+  --bg-elevated: #0d1428;
+  --surface: #111a30;
+  --surface-2: #16213c;
+  --border: #223055;
+  --text: #eef1fb;
+  --text-muted: #93a0c4;
+  --text-faint: #5c6a92;
+  --accent: #d4af37;
+  --accent-ink: #1a1400;
+  --accent-2: #4d8dff;
+  --success: #33d17a;
+  --danger: #ff5c72;
+  --warning: #ffb84d;
+  --info: #4d8dff;
+  --chip-grad: linear-gradient(135deg,#1a2444 0%,#0a0f1e 60%,#2a2110 130%);
+  --card-shine: rgba(212,175,55,.14);
+}
+
+/* ---------- 2. Ocean ---------- */
+[data-theme="ocean"]{
+  --bg: #061821;
+  --bg-elevated: #082230;
+  --surface: #0b2a3c;
+  --surface-2: #0f3547;
+  --border: #164759;
+  --text: #eaf6fb;
+  --text-muted: #8fbccd;
+  --text-faint: #587d8c;
+  --accent: #24c6dc;
+  --accent-ink: #00232a;
+  --accent-2: #2ee6b8;
+  --success: #2ee6b8;
+  --danger: #ff6b6b;
+  --warning: #ffce54;
+  --info: #24c6dc;
+  --chip-grad: linear-gradient(135deg,#0e3a4d 0%,#061821 60%,#0a3a3a 130%);
+  --card-shine: rgba(36,198,220,.16);
+}
+
+/* ---------- 3. Emerald ---------- */
+[data-theme="emerald"]{
+  --bg: #061912;
+  --bg-elevated: #08221a;
+  --surface: #0b2b21;
+  --surface-2: #103a2c;
+  --border: #1c4a38;
+  --text: #eafbf3;
+  --text-muted: #8fc9ab;
+  --text-faint: #5a8873;
+  --accent: #22c58d;
+  --accent-ink: #00190f;
+  --accent-2: #a3e635;
+  --success: #22c58d;
+  --danger: #ff6b6b;
+  --warning: #ffce54;
+  --info: #35c7d4;
+  --chip-grad: linear-gradient(135deg,#0f3a2b 0%,#061912 60%,#183a10 130%);
+  --card-shine: rgba(34,197,141,.16);
+}
+
+/* ---------- 4. Royal Purple ---------- */
+[data-theme="royal-purple"]{
+  --bg: #120a24;
+  --bg-elevated: #170d2e;
+  --surface: #1e1140;
+  --surface-2: #271654;
+  --border: #3a2270;
+  --text: #f3edff;
+  --text-muted: #b6a3e0;
+  --text-faint: #7c68a8;
+  --accent: #a855f7;
+  --accent-ink: #180022;
+  --accent-2: #f0abfc;
+  --success: #34d399;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+  --info: #818cf8;
+  --chip-grad: linear-gradient(135deg,#2c1760 0%,#120a24 60%,#3a1450 130%);
+  --card-shine: rgba(168,85,247,.18);
+}
+
+/* ---------- 5. Sunset ---------- */
+[data-theme="sunset"]{
+  --bg: #1a0f0a;
+  --bg-elevated: #22130c;
+  --surface: #2b1710;
+  --surface-2: #391d12;
+  --border: #562d18;
+  --text: #fff2ea;
+  --text-muted: #e0ab8f;
+  --text-faint: #9c7360;
+  --accent: #ff7849;
+  --accent-ink: #200800;
+  --accent-2: #ffb443;
+  --success: #34d399;
+  --danger: #ff5c5c;
+  --warning: #ffb443;
+  --info: #ff9d6c;
+  --chip-grad: linear-gradient(135deg,#4a1f10 0%,#1a0f0a 55%,#5c1a2b 130%);
+  --card-shine: rgba(255,120,73,.18);
+}
+
+/* ---------- 6. Rose ---------- */
+[data-theme="rose"]{
+  --bg: #1c0912;
+  --bg-elevated: #260d18;
+  --surface: #301120;
+  --surface-2: #3d1629;
+  --border: #5c2140;
+  --text: #ffeef4;
+  --text-muted: #e3a3bd;
+  --text-faint: #9c6b83;
+  --accent: #fb4d7e;
+  --accent-ink: #250008;
+  --accent-2: #ff9fc0;
+  --success: #2dd4a7;
+  --danger: #ff5c72;
+  --warning: #ffc069;
+  --info: #c084fc;
+  --chip-grad: linear-gradient(135deg,#3f1330 0%,#1c0912 60%,#4a0f22 130%);
+  --card-shine: rgba(251,77,126,.18);
+}
+
+/* ---------- 7. Cyber Cyan ---------- */
+[data-theme="cyber-cyan"]{
+  --bg: #05090c;
+  --bg-elevated: #060f13;
+  --surface: #08151a;
+  --surface-2: #0b1e24;
+  --border: #123138;
+  --text: #e4feff;
+  --text-muted: #7fd8e0;
+  --text-faint: #4a838c;
+  --accent: #00f0ff;
+  --accent-ink: #001417;
+  --accent-2: #ff2ee6;
+  --success: #00f0a0;
+  --danger: #ff3860;
+  --warning: #ffd400;
+  --info: #00f0ff;
+  --chip-grad: linear-gradient(135deg,#031a1e 0%,#05090c 55%,#1a0522 130%);
+  --card-shine: rgba(0,240,255,.2);
+}
+
+/* ---------- 8. Slate ---------- */
+[data-theme="slate"]{
+  --bg: #0f1216;
+  --bg-elevated: #14181e;
+  --surface: #191e26;
+  --surface-2: #20262f;
+  --border: #2b3340;
+  --text: #eef1f5;
+  --text-muted: #9aa5b4;
+  --text-faint: #616c7c;
+  --accent: #64748b;
+  --accent-ink: #0b0d10;
+  --accent-2: #38bdf8;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --info: #38bdf8;
+  --chip-grad: linear-gradient(135deg,#232b36 0%,#0f1216 60%,#1c2530 130%);
+  --card-shine: rgba(100,116,139,.16);
+}
+
+/* ---------- 9. Forest ---------- */
+[data-theme="forest"]{
+  --bg: #0b140c;
+  --bg-elevated: #0e1a10;
+  --surface: #122414;
+  --surface-2: #172f19;
+  --border: #234826;
+  --text: #eefbef;
+  --text-muted: #a0c6a4;
+  --text-faint: #648969;
+  --accent: #4ade80;
+  --accent-ink: #051a08;
+  --accent-2: #bef264;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warning: #facc15;
+  --info: #67e8f9;
+  --chip-grad: linear-gradient(135deg,#173820 0%,#0b140c 60%,#22380f 130%);
+  --card-shine: rgba(74,222,128,.16);
+}
+
+/* ---------- 10. Sapphire ---------- */
+[data-theme="sapphire"]{
+  --bg: #060c1e;
+  --bg-elevated: #081029;
+  --surface: #0b1636;
+  --surface-2: #101d47;
+  --border: #1c2e63;
+  --text: #eaf0ff;
+  --text-muted: #93a7dd;
+  --text-faint: #5c6ea0;
+  --accent: #2563eb;
+  --accent-ink: #eef4ff;
+  --accent-2: #60a5fa;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #38bdf8;
+  --chip-grad: linear-gradient(135deg,#122a63 0%,#060c1e 60%,#0c1f4a 130%);
+  --card-shine: rgba(37,99,235,.2);
+}
+
+/* ---------- 11. Amber ---------- */
+[data-theme="amber"]{
+  --bg: #180f04;
+  --bg-elevated: #201406;
+  --surface: #2a1a08;
+  --surface-2: #38220b;
+  --border: #59380f;
+  --text: #fff6e6;
+  --text-muted: #dcb479;
+  --text-faint: #96794a;
+  --accent: #f59e0b;
+  --accent-ink: #1c1000;
+  --accent-2: #fbbf24;
+  --success: #84cc16;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #fb923c;
+  --chip-grad: linear-gradient(135deg,#3d2607 0%,#180f04 60%,#442006 130%);
+  --card-shine: rgba(245,158,11,.2);
+}
+
+/* ---------- 12. Monochrome ---------- */
+[data-theme="monochrome"]{
+  --bg: #0c0c0c;
+  --bg-elevated: #121212;
+  --surface: #181818;
+  --surface-2: #1f1f1f;
+  --border: #333333;
+  --text: #f5f5f5;
+  --text-muted: #a8a8a8;
+  --text-faint: #6e6e6e;
+  --accent: #e5e5e5;
+  --accent-ink: #0c0c0c;
+  --accent-2: #9ca3af;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #eab308;
+  --info: #9ca3af;
+  --chip-grad: linear-gradient(135deg,#2a2a2a 0%,#0c0c0c 60%,#202020 130%);
+  --card-shine: rgba(255,255,255,.12);
+}
+
+/* ---------- FONT SYSTEM ---------- */
+[data-font="inter"]{ --font-body: 'Inter', sans-serif; --font-display: 'Inter', sans-serif; }
+[data-font="poppins"]{ --font-body: 'Poppins', sans-serif; --font-display: 'Poppins', sans-serif; }
+[data-font="roboto"]{ --font-body: 'Roboto', sans-serif; --font-display: 'Roboto', sans-serif; }
+[data-font="nunito"]{ --font-body: 'Nunito', sans-serif; --font-display: 'Nunito', sans-serif; }
+[data-font="montserrat"]{ --font-body: 'Montserrat', sans-serif; --font-display: 'Montserrat', sans-serif; }
+[data-font="open-sans"]{ --font-body: 'Open Sans', sans-serif; --font-display: 'Open Sans', sans-serif; }
+[data-font="lato"]{ --font-body: 'Lato', sans-serif; --font-display: 'Lato', sans-serif; }
+[data-font="ubuntu"]{ --font-body: 'Ubuntu', sans-serif; --font-display: 'Ubuntu', sans-serif; }
+[data-font="merriweather"]{ --font-body: 'Merriweather', serif; --font-display: 'Merriweather', serif; }
+[data-font="source-sans"]{ --font-body: 'Source Sans 3', sans-serif; --font-display: 'Source Sans 3', sans-serif; }
+
+/* Default fallback if not yet applied by JS (prevents FOUC flash of no theme) */
+html:not([data-theme]){
+  --bg:#0a0f1e;--surface:#111a30;--text:#eef1fb;--accent:#d4af37;--border:#223055;
+}

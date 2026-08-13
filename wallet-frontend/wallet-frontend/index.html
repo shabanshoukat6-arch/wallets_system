@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Wallet & Money Transfer System</title>
+  <script>
+    (function () {
+      try {
+        var hasToken = !!localStorage.getItem('wallet.authToken');
+        var userRaw = localStorage.getItem('wallet.currentUser');
+        var isAdmin = false;
+        if (userRaw) {
+          try { isAdmin = (JSON.parse(userRaw).role || '').toUpperCase() === 'ADMIN'; } catch (e) {}
+        }
+        if (hasToken) {
+          window.location.replace(isAdmin ? 'admin.html' : 'dashboard.html');
+        } else {
+          window.location.replace('login.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    <p>Digital Wallet &amp; Money Transfer System requires JavaScript. Please enable it and reload, or go directly to <a href="login.html">login.html</a>.</p>
+  </noscript>
+</body>
+</html>

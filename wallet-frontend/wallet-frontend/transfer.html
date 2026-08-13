@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Transfer Money · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="transfer" data-title="Transfer Money" data-subtitle="Send funds to another wallet instantly"></div>
+  <div id="page-content-stash" style="display:none">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div id="frozenNotice" class="freeze-banner" style="display:none;">
+          <i class="fa-solid fa-snowflake"></i>
+          <div><strong style="font-size:13px;">This wallet is frozen</strong><div style="font-size:12.5px;color:var(--text-muted);">Transfers are disabled until an administrator unfreezes it.</div></div>
+        </div>
+
+        <fieldset id="transferFieldset">
+        <div class="card">
+          <div class="card-header"><h6><i class="fa-solid fa-right-left" style="color:var(--info);"></i> Transfer money</h6></div>
+          <div class="card-body">
+            <form id="transferForm" novalidate>
+              <div style="margin-bottom:14px;">
+                <label class="form-label" for="fromWalletId">From wallet</label>
+                <select class="form-select" id="fromWalletId" required></select>
+                <div class="form-hint" id="balanceHint">Current balance: —</div>
+              </div>
+              <div style="margin-bottom:14px;">
+                <label class="form-label" for="toWalletId">Recipient wallet ID</label>
+                <input class="form-control" type="number" min="1" step="1" id="toWalletId" placeholder="e.g. 4821" required />
+                <div class="form-hint">Ask the recipient for their numeric wallet ID (shown on their wallet card).</div>
+                <div class="form-error" data-error-for="toWalletId">Enter the recipient's wallet ID.</div>
+              </div>
+              <div style="margin-bottom:14px;">
+                <label class="form-label" for="amount">Amount</label>
+                <div class="input-group">
+                  <span class="input-group-text" id="currencyPrefix">USD</span>
+                  <input class="form-control" type="number" min="0" step="0.01" id="amount" placeholder="0.00" required />
+                </div>
+                <div class="form-error" data-error-for="amount">Enter a valid amount within your balance.</div>
+              </div>
+              <div style="margin-bottom:6px;">
+                <label class="form-label" for="description">Description</label>
+                <input class="form-control" id="description" placeholder="What's this transfer for?" maxlength="255" />
+              </div>
+              <button type="submit" class="btn btn-accent btn-block" style="margin-top:14px;" id="transferSubmit"><i class="fa-solid fa-right-left"></i> Review transfer</button>
+            </form>
+          </div>
+        </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Confirmation step modal -->
+    <div class="modal fade" id="transferConfirmModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h6 class="modal-title"><i class="fa-solid fa-right-left" style="color:var(--info);"></i> Confirm transfer</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="transferSummary"></div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" data-bs-dismiss="modal">Edit details</button>
+            <button class="btn btn-accent" id="transferConfirmBtn"><i class="fa-solid fa-check"></i> Send transfer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/transfer.js"></script>
+</body>
+</html>

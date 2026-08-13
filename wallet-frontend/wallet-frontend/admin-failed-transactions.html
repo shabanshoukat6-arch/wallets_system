@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Failed Transaction Investigation · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="admin-failed" data-title="Failed Transaction Investigation" data-subtitle="Review failed transactions and their audit trail"></div>
+  <div id="page-content-stash" style="display:none">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-body">
+        <div class="row g-2">
+          <div class="col-6 col-md-3">
+            <label class="form-label">Type</label>
+            <select class="form-select" id="fType">
+              <option value="">All types</option>
+              <option value="DEPOSIT">Deposit</option>
+              <option value="WITHDRAWAL">Withdrawal</option>
+              <option value="TRANSFER">Transfer</option>
+              <option value="ADJUSTMENT">Admin adjustment</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">From date</label>
+            <input class="form-control" type="date" id="fFrom" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">To date</label>
+            <input class="form-control" type="date" id="fTo" />
+          </div>
+          <div class="col-6 col-md-3">
+            <label class="form-label">Reference</label>
+            <input class="form-control" id="fReference" placeholder="Transaction reference" />
+          </div>
+        </div>
+        <div class="gap-row" style="margin-top:14px;">
+          <button class="btn btn-accent btn-sm" id="applyFilters"><i class="fa-solid fa-filter"></i> Apply filters</button>
+          <button class="btn btn-ghost btn-sm" id="clearFilters"><i class="fa-solid fa-rotate-left"></i> Clear</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card">
+          <div class="card-header"><h6><i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i> Failed transactions</h6></div>
+          <div class="table-wrap" id="failedTableWrap">
+            <div class="state-block"><div class="state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h6>Loading…</h6></div>
+          </div>
+          <div class="pagination-bar" id="paginationBar" style="padding:12px 18px;"></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-title" style="margin-top:0;"><h6>Investigation</h6></div>
+        <div id="investigateZone">
+          <div class="card"><div class="state-block">
+            <div class="state-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h6>Select a failed transaction</h6>
+            <p>Click any row on the left to see its full ledger trail and failure reason.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/admin-failed-transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Balance Adjustment · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="admin-balance" data-title="Controlled Balance Adjustment" data-subtitle="Manually correct a wallet balance with a mandatory audit reason"></div>
+  <div id="page-content-stash" style="display:none">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="freeze-banner">
+          <i class="fa-solid fa-circle-info"></i>
+          <div><strong style="font-size:13px;">Signed, auditable adjustment</strong><div style="font-size:12.5px;color:var(--text-muted);">Enter a positive amount to credit the wallet, or a negative amount to debit it. A reason is required and is stored permanently on the transaction for audit purposes. The adjustment is rejected if it would push the balance negative.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h6><i class="fa-solid fa-scale-balanced" style="color:var(--warning);"></i> Controlled balance adjustment</h6></div>
+          <div class="card-body">
+            <div style="margin-bottom:14px;">
+              <label class="form-label" for="walletId">Wallet ID</label>
+              <div class="input-group">
+                <span class="input-group-text">#</span>
+                <input class="form-control" type="number" min="1" id="walletId" placeholder="e.g. 4821" />
+                <button class="btn btn-outline" id="lookupBtn" type="button"><i class="fa-solid fa-magnifying-glass"></i> Look up</button>
+              </div>
+              <div class="form-hint">Find the wallet ID from <a href="admin-wallets.html">Wallet Management</a>, or arrive here via its "Adjust" button.</div>
+            </div>
+
+            <div id="walletPreview"></div>
+
+            <fieldset id="adjustFieldset" disabled>
+              <form id="adjustForm" novalidate>
+                <div style="margin-bottom:14px;">
+                  <label class="form-label" for="amount">Adjustment amount</label>
+                  <input class="form-control" type="number" step="0.01" id="amount" placeholder="e.g. 50.00 or -50.00" required />
+                  <div class="form-hint">Positive credits the wallet, negative debits it.</div>
+                  <div class="form-error" data-error-for="amount">Enter a non-zero amount.</div>
+                </div>
+                <div style="margin-bottom:6px;">
+                  <label class="form-label" for="reason">Reason (required)</label>
+                  <textarea class="form-control" id="reason" rows="3" maxlength="255" placeholder="e.g. Manual correction for duplicate deposit reference #DEP-1092" required></textarea>
+                  <div class="form-error" data-error-for="reason">A reason is required and is stored on the audit trail.</div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-block" style="margin-top:14px;" id="adjustSubmit"><i class="fa-solid fa-scale-balanced"></i> Review adjustment</button>
+              </form>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/admin-balance-adjustment.js"></script>
+</body>
+</html>

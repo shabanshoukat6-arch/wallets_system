@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Admin Dashboard · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="admin" data-title="Admin Dashboard" data-subtitle="System-wide oversight of users, wallets and transactions"></div>
+  <div id="page-content-stash" style="display:none">
+    <div class="kpi-row" id="statsRow">
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+      <div class="stat-card"><div class="skeleton" style="height:52px;"></div></div>
+    </div>
+
+    <div class="section-title"><h6>Quick actions</h6></div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><a class="quick-action" href="admin-users.html"><span class="qa-icon"><i class="fa-solid fa-users"></i></span>Users</a></div>
+      <div class="col-6 col-md-3"><a class="quick-action" href="admin-wallets.html"><span class="qa-icon"><i class="fa-solid fa-building-columns"></i></span>Wallets</a></div>
+      <div class="col-6 col-md-3"><a class="quick-action" href="admin-failed-transactions.html"><span class="qa-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>Failed Txns</a></div>
+      <div class="col-6 col-md-3"><a class="quick-action" href="admin-wallet-config.html"><span class="qa-icon"><i class="fa-solid fa-sliders"></i></span>Limits</a></div>
+    </div>
+
+    <div class="row g-3" style="margin-top:6px;">
+      <div class="col-md-6">
+        <div class="section-title"><h6>Recently opened wallets</h6></div>
+        <div class="card">
+          <div class="table-wrap" id="recentWalletsWrap">
+            <div class="state-block"><div class="state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h6>Loading…</h6></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="section-title"><h6>Recent failed transactions</h6></div>
+        <div class="card">
+          <div class="table-wrap" id="recentFailedWrap">
+            <div class="state-block"><div class="state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h6>Loading…</h6></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/admin.js"></script>
+</body>
+</html>

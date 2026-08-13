@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Apply saved theme/font before paint to avoid a flash of the default theme -->
+  <script>
+    (function(){
+      try{
+        var t = localStorage.getItem('wallet.theme') || 'midnight-blue';
+        var f = localStorage.getItem('wallet.font') || 'inter';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.setAttribute('data-font', f);
+      }catch(e){}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Lato:wght@400;700;900&family=Ubuntu:wght@400;500;700&family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <title>Help / About · Digital Wallet & Money Transfer System</title>
+</head>
+<body>
+  <div id="app-shell" data-page="about" data-title="Help / About" data-subtitle="Backend connection, troubleshooting, and app info"></div>
+  <div id="page-content-stash" style="display:none">
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header"><h6><i class="fa-solid fa-plug" style="color:var(--accent);"></i> Backend connection</h6></div>
+          <div class="card-body">
+            <p style="font-size:12.5px;">This frontend talks to the Django REST backend below. Change it if your backend runs on a different host or port.</p>
+            <form id="apiUrlForm">
+              <label class="form-label" for="apiUrl">API base URL</label>
+              <div class="input-group">
+                <input class="form-control" id="apiUrl" placeholder="http://127.0.0.1:8000/api/v1" />
+                <button class="btn btn-accent" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+              </div>
+              <div class="form-hint">Saved to this browser only. Default: <code>http://127.0.0.1:8000/api/v1</code></div>
+            </form>
+            <div class="gap-row" style="margin-top:14px;">
+              <button class="btn btn-outline btn-sm" id="testConnBtn"><i class="fa-solid fa-satellite-dish"></i> Test connection</button>
+              <span id="testConnResult" style="font-size:12.5px;"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h6><i class="fa-solid fa-circle-question" style="color:var(--info);"></i> Troubleshooting</h6></div>
+          <div class="card-body">
+            <div style="margin-bottom:14px;">
+              <strong style="font-size:13px;">"Could not reach the server"</strong>
+              <p style="font-size:12.5px;">Make sure Django is running (<code>python manage.py runserver</code>) and the API base URL above matches it exactly.</p>
+            </div>
+            <div style="margin-bottom:14px;">
+              <strong style="font-size:13px;">Requests fail with a CORS error in the browser console</strong>
+              <p style="font-size:12.5px;">The backend's <code>CORS_ALLOWED_ORIGINS</code> only allows <code>http://localhost:3000</code> and <code>http://127.0.0.1:3000</code> by default. Either serve this frontend on port 3000, or add your frontend's origin to that setting before starting Django.</p>
+            </div>
+            <div style="margin-bottom:14px;">
+              <strong style="font-size:13px;">Signed out unexpectedly</strong>
+              <p style="font-size:12.5px;">Access tokens expire after 30 minutes. The app tries a silent refresh automatically; if your refresh token has also expired (7 days), you'll be asked to sign in again.</p>
+            </div>
+            <div>
+              <strong style="font-size:13px;">Profile editing / notifications aren't there</strong>
+              <p style="font-size:12.5px;">The connected backend doesn't currently expose endpoints for updating your profile, changing your password, or notifications — those sections are intentionally left out rather than faked. See the README for the full list.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-body" style="text-align:center;">
+            <div class="mark" style="width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:var(--accent-ink);font-weight:800;font-size:20px;margin:0 auto 12px;">W</div>
+            <h5 style="margin-bottom:2px;">Digital Wallet &amp; Money Transfer System</h5>
+            <p style="font-size:12.5px;">A customer + admin wallet console for deposits, withdrawals, transfers and auditable transaction history.</p>
+            <div class="divider-label">Developed by</div>
+            <div style="font-size:16px;font-weight:800;">Muhammad Shaban Shoukat</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <div class="card-header"><h6>Appearance</h6></div>
+          <div class="card-body">
+            <p style="font-size:12.5px;">12 themes, 10 fonts — saved on this device.</p>
+            <button class="btn btn-outline btn-block" id="openAppearance"><i class="fa-solid fa-palette"></i> Open appearance settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="services/api.js"></script>
+  <script src="services/auth.js"></script>
+  <script src="utils/utils.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/confirm.js"></script>
+  <script src="assets/js/theme-panel.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/render-transaction.js"></script>
+
+  <script src="assets/js/pages/about.js"></script>
+</body>
+</html>
